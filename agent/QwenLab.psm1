@@ -31,7 +31,7 @@ function Get-NextQueuedTask {
     $json = Invoke-Gh issue list `
         --label $cfg.Labels.Queued `
         --state open --limit 1 `
-        --json number,title,body
+        --json 'number,title,body'
     $items = $json | ConvertFrom-Json
     if (-not $items -or $items.Count -eq 0) { return $null }
     return $items[0]
@@ -44,7 +44,7 @@ function New-TaskWorktree {
     $path   = Join-Path $cfg.WorktreeRoot "task-$($Issue.number)"
 
     # Branch existing == already claimed. Idempotent re-entry.
-    $exists = (& git -C $cfg.RepoRoot branch --list $branch) -ne ""
+    $exists = [bool](& git -C $cfg.RepoRoot branch --list $branch)
     if (-not (Test-Path $path)) {
         & git -C $cfg.RepoRoot fetch origin 2>&1 | Out-Null
         if ($exists) {
@@ -185,3 +185,4 @@ function Remove-TaskWorktree {
 }
 
 Export-ModuleMember -Function *
+

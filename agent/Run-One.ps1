@@ -9,7 +9,7 @@ Import-Module "$PSScriptRoot\QwenLab.psm1" -Force
 $cfg = Get-QwenConfig
 
 if ($IssueNumber -gt 0) {
-    $json  = Invoke-Gh issue view $IssueNumber --json number,title,body
+    $json  = Invoke-Gh issue view $IssueNumber --json 'number,title,body'
     $issue = $json | ConvertFrom-Json
 } else {
     $issue = Get-NextQueuedTask
@@ -41,3 +41,4 @@ if (-not $test.Ok) {
 
 Submit-TaskForReview -Task $task -TestOutput $test.Output.Trim()
 Write-Host "READY FOR REVIEW: $($task.Branch)" -ForegroundColor Green
+
