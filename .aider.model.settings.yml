@@ -1,0 +1,7 @@
+- name: openai/qwen/qwen3-coder-30b
+  edit_format: diff
+  use_repo_map: true
+  lazy: false
+  reminder: sys
+  examples_as_sys_msg: true
+  send_undo_reply: false

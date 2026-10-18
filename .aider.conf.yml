@@ -1,0 +1,11 @@
+model: openai/qwen/qwen3-coder-30b
+edit-format: diff
+auto-commits: true
+auto-lint: false
+auto-test: false
+map-tokens: 1024
+stream: false
+check-update: false
+show-model-warnings: false
+model-settings-file: .aider.model.settings.yml
+model-metadata-file: .aider.model.metadata.json
