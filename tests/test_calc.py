@@ -17,4 +17,4 @@ def test_divide_by_zero():
         divide(5, 0)
         assert False, "Expected ValueError"
     except ValueError as e:
-        assert str(e) == "Cannot divide by zero"
+        assert str(e) == "Division by zero is undefined"
