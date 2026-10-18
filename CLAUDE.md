@@ -43,3 +43,31 @@ judgment about tradeoffs. Do those yourself.
 ```powershell
 .\agent\New-Task.ps1 -Title "..." -Body "..." -Files src/foo.py,tests/test_foo.py
 ```
+
+## Reviewing a worker branch
+
+Always diff with three dots:
+
+    git diff main...origin/qwen/task-<n>
+
+Two dots compares branch tips, which conflates the worker's changes with
+whatever main gained while the worker ran. It fabricates phantom deletions
+every time main moves mid-task.
+
+Merge with `agent\Merge-Task.ps1 -IssueNumber <n>`. It rebases inside the
+worktree, re-runs tests on the rebased result, pushes with --force-with-lease,
+resolves the PR by head branch, merges, and cleans up. Never merge by hand:
+issues and PRs share one number sequence, so the PR number is never the issue
+number.
+
+On a conflicted rebase the script exits 2 and leaves the worktree mid-rebase.
+Resolve it in that worktree.
+
+## Green tests do not mean the task was done
+
+The gate only proves the suite passes. It cannot tell that a requested test was
+never written, or that a test asserts nothing. Check:
+
+- Is every file the task named actually in the diff?
+- Does the new test fail if the change is reverted?
+- If the task specified an error path, is that path asserted?
